@@ -11,7 +11,7 @@
   <a href="#how-it-works">Workflow</a> ·
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
-<p align="center">Skill version 1.3.0 · Any school subject · A4 portrait by default</p>
+<p align="center">Skill version 1.3.1 · Any school subject · A4 portrait by default</p>
 
 ![Production after the required update gate: source material, coverage and fidelity checks, page layout and illustrations, PDF inspection, then separate student and answer-key PDFs.](assets/workflow.svg)
 

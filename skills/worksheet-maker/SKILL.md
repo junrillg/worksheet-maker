@@ -29,7 +29,8 @@ Arguments:
 
 Defaults: A4 portrait, crisp monochrome illustrations where source tasks use pictures,
 the exact supplied questions, order, and format, complete source coverage,
-and separate student and answer-key PDFs.
+blank Name and Date fields at the top of each student worksheet, and separate
+student and answer-key PDFs.
 Before non-help work: check the canonical upstream and apply available skill updates;
 then reread the current skill. Help skips all update checks.
 Opt-in: explicitly request new/adapted questions, combined PDFs, randomized sets, or editable sources.
@@ -77,7 +78,7 @@ When the user provides questions, treat them as the requested worksheet content,
 
 ## Version and non-negotiable illustration policy
 
-Version: **1.3.0** (2026-11-17; installation guidance and required upstream update gate; exact supplied questions and format remain the default). When the source uses pictures, **the regenerated worksheet MUST also use accurate, legible pictures**, not text-only substitutes. Treat all picture answers as correctness-critical. Follow [Image quality gate](#version-12-quality-safeguards-required) and [Picture asset workflow](#4-illustrate-accurately) before final delivery.
+Version: **1.3.1** (2026-12-04; Name and Date fields on every student worksheet). When the source uses pictures, **the regenerated worksheet MUST also use accurate, legible pictures**, not text-only substitutes. Treat all picture answers as correctness-critical. Follow [Image quality gate](#version-12-quality-safeguards-required) and [Picture asset workflow](#4-illustrate-accurately) before final delivery.
 
 ## Default deliverables
 
@@ -111,7 +112,8 @@ In exact mode, require every supplied item to appear unchanged and in its origin
 - Black line art, white backgrounds, adequate stroke widths, **no grayscale full-page texture** or decorative ink-heavy fills.
 - Primary-school readable text, typically 10–12 pt minimum; larger where appropriate. Leave substantial writing/drawing space.
 - In exact mode, preserve the supplied numbering, section headings, and instructions verbatim. In new-practice mode, use consistent numbering and clear instructions.
-- Preserve supplied name/date fields and section headings. Do not insert new question headings or instructions in exact mode. Print page numbers may be added without changing item order. Do not pre-fill student personal information.
+- Place blank, clearly labeled `Name: ____________________` and `Date: __________` fields in the top header of the first page of every student worksheet, above the exercises. Apply this in every mode and at the start of each distinct worksheet in a packet, including the student portion of a combined PDF. Reuse existing blank Name and Date fields in that header and add only missing fields. Leave enough room for handwriting.
+- Preserve supplied section headings. Do not insert new question headings or instructions in exact mode. Print page numbers may be added without changing item order.
 - Avoid orphaned questions, overlapping text, clipped images and blank lines crossing page boundaries.
 - Keep illustrations close to the exact question and options that use them. Correct pictures must be unmistakable and distinct from distractors. Include visibly different art for each alternative.
 - Pictures should be **crisp vector artwork or clean line art**, not low-quality pasted photos, broken fonts, or emoji. In exact mode, preserve the source picture content, labels, quantity, arrangement, and answer-relevant details; redraw only to improve print clarity. Illustrations must actually represent the named concept.
@@ -142,6 +144,7 @@ In exact mode, require every supplied item to appear unchanged and in its origin
 - Use the installed PDF skill's render → inspect → refine workflow. Render ALL PDF pages, preferably at 150–200 dpi, and look for clipping, image correctness, overlap, missing glyphs, insufficient blank space and poor contrast.
 - Programmatically check the final PDFs with PyMuPDF: verify each page is A4 portrait (approximately 595.28 × 841.89 pt, allowing 1 pt tolerance); check nonempty text span bounds against the page and safe print margins; warn on images or drawing bounds outside the page, unexpectedly empty pages, and missing expected picture assets. Inspect every warning and correct justified problems. These geometry checks cannot confirm picture meaning or detect every separator line crossing text, so retain the visual checks below. Also inspect complex illustrations individually at 120 dpi print-preview size.
 - In exact mode, compare the final extracted PDF text item by item against the supplied source, normalizing only line wrapping and transport escapes. Check every value, symbol, choice, instruction, and scoring detail, then visually verify the supplied format and option arrangement. Do not claim exact reproduction until this comparison passes.
+- Check the rendered first page of each student worksheet for one blank, legible Name field and one blank, legible Date field in its top header.
 - Verify the answer key against the latest final PDF, including all picture options and drawing prompts.
 - Keep the final student PDF separate from the key to prevent accidental distribution of answers.
 - Link verified `/mnt/data/...` files in ChatGPT, or the actual supported output directory when running elsewhere. Include a short statement of what topics and question formats are covered.

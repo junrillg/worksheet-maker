@@ -54,6 +54,8 @@ By default the agent produces:
 - `Subject_Level_Worksheet.pdf`: A4 portrait, monochrome, with writing space and accurate pictures where the task requires them.
 - `Subject_Level_Answer_Key.pdf`: a separate key verified against the final student PDF, including picture positions and acceptable open-ended answers.
 
+Every student worksheet starts with blank **Name** and **Date** fields above the exercises, including each worksheet in a packet. Existing header fields are reused.
+
 Combined PDFs, randomized sets, and editable sources are opt-in. A4 portrait is the default; preserving source content does not imply pixel-perfect reconstruction of an unavailable layout.
 
 The workflow requires an inventory and coverage checklist, individual picture review, rendering of all PDF pages, geometry checks with PyMuPDF, and final key verification. Exact reproduction also requires item-by-item comparison of extracted PDF text against the source. These steps must run in the agent's environment; they are not performed by the repository validator.
