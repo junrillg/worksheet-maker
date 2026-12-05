@@ -34,7 +34,8 @@ student and answer-key PDFs.
 Before non-help work: check the canonical upstream and apply available skill updates;
 then reread the current skill. Help skips all update checks.
 Opt-in: explicitly request new/adapted questions, combined PDFs, randomized sets, or editable sources.
-Per-topic challenge: request one original, differently formatted challenge section per topic.
+Per-topic challenge: include the supplied exercises and one original, differently
+formatted challenge section per distinct topic. A challenge-only packet is opt-in.
 
 Examples:
   worksheet-maker help
@@ -75,13 +76,13 @@ When the user provides questions, treat them as the requested worksheet content,
 
 - **Exact reproduction (default with supplied questions):** Preserve every question, subpart, word, number, unit, mathematical symbol, punctuation mark, answer choice and its order, numbering, heading, instruction, scenario, table, required marker, rubric, and point value. Preserve the supplied activity format, option arrangement, and response format. Do not paraphrase, change examples or values, add practice or hints, reorder items, rebalance answer letters, or add diagrams absent from the source.
 - **New or adapted practice (explicit opt-in):** Write or change questions only when the user clearly requests it, for example "new questions", "similar practice", "change the numbers", "adapt for Grade 2", or "randomize the choices". Apply only the requested transformation; preserve other content and format. When no questions are supplied and the user asks for practice on a topic, create suitable original questions.
-- **Per-topic challenge (explicit opt-in):** When asked for a challenge on each supplied topic, use the [per-topic challenge workflow](#per-topic-challenge-workflow). When the user asks to add challenges to a reproduction, append the challenge sections without editing the reproduced questions.
+- **Source exercises plus per-topic challenges (explicit opt-in):** If source questions are supplied and the user requests challenges for each topic, include all supplied exercises and add one original challenge section per topic. Produce challenge-only practice when the user explicitly asks for it. Follow the [per-topic challenge workflow](#per-topic-challenge-workflow).
 - In exact mode, improve legibility, typesetting, and print pagination without changing content or the supplied structure. Preserve original page layout when it is available as a reference; when only pasted text is provided, preserve its section order, vertical/horizontal choice arrangement, subparts, and response format. Do not invent an unavailable original page layout or claim pixel-perfect matching.
 - Remove only chat/Markdown transport escapes, not substantive characters. Do not silently correct a possible source error or ambiguity; preserve it and flag it separately in the answer key or delivery note. Ask one targeted question only if unreadable or missing source content prevents faithful reproduction.
 
 ## Version and non-negotiable illustration policy
 
-Version: **1.4.0** (2026-12-05). When the source uses pictures, **the regenerated worksheet MUST also use accurate, legible pictures**, not text-only substitutes. Treat all picture answers as correctness-critical. Follow [Image quality gate](#version-12-quality-safeguards-required) and [Picture asset workflow](#4-illustrate-accurately) before final delivery.
+Version: **1.5.0** (2026-12-05). When the source uses pictures, **the regenerated worksheet MUST also use accurate, legible pictures**, not text-only substitutes. Treat all picture answers as correctness-critical. Follow [Image quality gate](#version-12-quality-safeguards-required) and [Picture asset workflow](#4-illustrate-accurately) before final delivery.
 
 ## Default deliverables
 
@@ -111,11 +112,12 @@ In exact mode, require every supplied item to appear unchanged and in its origin
 
 #### Per-topic challenge workflow
 
-1. Inventory the whole source set. Group pages that assess the same objective. Treat an independently assessed comparison or application as its own objective when it tests a distinct skill. Create exactly one labeled challenge section per distinct topic unless the user specifies a different grouping or count. Map every supplied page to an output section.
-2. When research is requested, inspect multiple relevant educator, curriculum, or teaching resources. Record which question pattern each source informed, verify calendar and local facts separately, and cite the resources in the parent/teacher key or delivery notes. Write original prompts and artwork. For a school-specific or otherwise unverified fact, supply a clearly scoped clue or accept a teacher-confirmed answer.
-3. Change the reasoning or response format for each topic. For example, replace recognition with a scenario and a reason, a binary judgment with a repair, or serial recall with a timetable clue or error check. A new picture, choice order, or set of values alone does not qualify. Vary formats where they fit the objectives.
-4. Make tasks harder through applying a familiar idea, reading evidence, or reasoning across two clues. Use short read-aloud prompts, clear pictures, and low-writing answers for early learners. Give enough information for a unique answer, or state which alternatives the key accepts. Keep the existing student header and print checks.
-5. Before delivery, verify section count and coverage, the substantive format change for every section, age fit, and each answer against the rendered worksheet. Include short rationales and acceptable alternatives in the separate key.
+1. Inventory the whole source set. Map every supplied exercise to its printed location and every distinct topic to one additional challenge section. Group pages that assess the same objective. Treat an independently assessed comparison or application as its own topic when it tests a distinct skill. Follow any user-specified grouping or count.
+2. Recreate each supplied page as clean, unanswered student practice. Preserve the original instructions, questions, choices, order, pictures, and response format. Place the labeled challenge after the original exercises for its topic where the source order allows, or append the challenges in topic order when placement would disrupt the source sequence. If the user asks to include the actual screenshots or photos, also include the supplied images in a labeled reference appendix or requested location and identify the print range for blank practice. Respect explicit requests for another arrangement or for challenge-only practice. Keep private attachments and completed work out of public repositories.
+3. When research is requested, inspect actual activity examples from multiple relevant educator, curriculum, or teaching resources. Record how each source frames a task, such as choosing a tool for a purpose, repairing a scenario, or using before-and-after clues. Cite the sources in the parent/teacher key and identify which question design each informed. Verify calendar and local facts separately. Write original prompts and artwork. For a school-specific or otherwise unverified fact, supply a clearly scoped clue or accept a teacher-confirmed answer.
+4. Change the reasoning or response format for each topic’s new challenge. For example, turn recognition into choosing for a scenario and explaining why, a binary judgment into a repair, or serial recall into a timetable clue or error check. A new picture, choice order, or set of values alone does not qualify. Vary formats where they fit the objectives.
+5. Make tasks harder through applying a familiar idea, reading evidence, or reasoning across two clues. Use short read-aloud prompts, clear pictures, and low-writing answers for early learners. Give enough information for a unique answer, or state which alternatives the key accepts. Keep the student header and print checks.
+6. Before delivery, compare the original-exercise pages against the sources using exact-mode checks. Verify every challenge section’s distinct format, topic match, age fit, and answers. Check the appendix against the attachment count and order when included. Key both original and challenge exercises with short rationales or acceptable alternatives where useful.
 
 ### 3. Design the printable pages
 

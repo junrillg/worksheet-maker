@@ -25,7 +25,8 @@ If the check or update fails, stop and explain the recovery step. Continue with 
 | “Create similar practice from these pages with new examples.” | New practice: preserve the learning scope and age level while applying the requested changes. |
 | “Adapt these science questions for Grade 2.” | Adaptation: change only what the requested adaptation requires. |
 | “Create Kinder 2 phonics practice with a few challenge questions.” | Original practice: no source questions are needed when topic and level are clear. |
-| “Research new formats and make one challenge section per topic in these pages.” | Per-topic challenge: group repeated objectives, cover every topic, and make one original activity per topic with a different reasoning or response format. |
+| “Use these worksheets and add one researched challenge section per topic.” | Recreate the supplied exercises and include one original challenge per distinct topic. The separate key covers both. |
+| “Make a challenge-only packet from these pages.” | Create one original challenge section per distinct topic using a different reasoning or response format. |
 
 In exact mode, a suspected source error is preserved and flagged separately. The agent must not silently fix a number, replace an answer choice, insert hints, or randomize the order. Unreadable essential text requires clarification.
 
@@ -44,9 +45,10 @@ Include a few age-appropriate challenge questions and recognizable line art.
 ```
 
 ```text
-Research early-years teaching examples and create one Kinder 2 challenge section
-for each topic in these pages. Use a different activity format and cite the
-sources that informed the question design in the separate answer key.
+Recreate these pages as unanswered Kinder 2 practice. Research early-years teaching
+examples and add one challenge section per topic using a different format. Include
+the original screenshots as a reference appendix and cite the teaching sources
+in the separate answer key.
 ```
 
 ```text
