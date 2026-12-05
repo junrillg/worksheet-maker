@@ -34,10 +34,12 @@ student and answer-key PDFs.
 Before non-help work: check the canonical upstream and apply available skill updates;
 then reread the current skill. Help skips all update checks.
 Opt-in: explicitly request new/adapted questions, combined PDFs, randomized sets, or editable sources.
+Per-topic challenge: request one original, differently formatted challenge section per topic.
 
 Examples:
   worksheet-maker help
   worksheet-maker Create new Civics practice from these attached worksheets.
+  worksheet-maker Research fresh formats and make one challenge section per topic.
   worksheet-maker Adapt these Science pages for Grade 2; include an answer key.
   worksheet-maker Make English practice from these pages and an editable source.
 
@@ -73,12 +75,13 @@ When the user provides questions, treat them as the requested worksheet content,
 
 - **Exact reproduction (default with supplied questions):** Preserve every question, subpart, word, number, unit, mathematical symbol, punctuation mark, answer choice and its order, numbering, heading, instruction, scenario, table, required marker, rubric, and point value. Preserve the supplied activity format, option arrangement, and response format. Do not paraphrase, change examples or values, add practice or hints, reorder items, rebalance answer letters, or add diagrams absent from the source.
 - **New or adapted practice (explicit opt-in):** Write or change questions only when the user clearly requests it, for example "new questions", "similar practice", "change the numbers", "adapt for Grade 2", or "randomize the choices". Apply only the requested transformation; preserve other content and format. When no questions are supplied and the user asks for practice on a topic, create suitable original questions.
+- **Per-topic challenge (explicit opt-in):** When asked for a challenge on each supplied topic, use the [per-topic challenge workflow](#per-topic-challenge-workflow). When the user asks to add challenges to a reproduction, append the challenge sections without editing the reproduced questions.
 - In exact mode, improve legibility, typesetting, and print pagination without changing content or the supplied structure. Preserve original page layout when it is available as a reference; when only pasted text is provided, preserve its section order, vertical/horizontal choice arrangement, subparts, and response format. Do not invent an unavailable original page layout or claim pixel-perfect matching.
 - Remove only chat/Markdown transport escapes, not substantive characters. Do not silently correct a possible source error or ambiguity; preserve it and flag it separately in the answer key or delivery note. Ask one targeted question only if unreadable or missing source content prevents faithful reproduction.
 
 ## Version and non-negotiable illustration policy
 
-Version: **1.3.1** (2026-12-04; Name and Date fields on every student worksheet). When the source uses pictures, **the regenerated worksheet MUST also use accurate, legible pictures**, not text-only substitutes. Treat all picture answers as correctness-critical. Follow [Image quality gate](#version-12-quality-safeguards-required) and [Picture asset workflow](#4-illustrate-accurately) before final delivery.
+Version: **1.4.0** (2026-12-05). When the source uses pictures, **the regenerated worksheet MUST also use accurate, legible pictures**, not text-only substitutes. Treat all picture answers as correctness-critical. Follow [Image quality gate](#version-12-quality-safeguards-required) and [Picture asset workflow](#4-illustrate-accurately) before final delivery.
 
 ## Default deliverables
 
@@ -102,9 +105,17 @@ Never provide only plain text when the user asked for a printable PDF.
 
 In exact mode, create a private fidelity checklist: `source item | exact text and format | output location | picture asset | answer check`. Include instructions, options, subparts, scenarios, tables, and rubrics, not only question stems. In new-practice mode, use `source topic | learning objective | source formats | replacement exercise | picture asset | answer check`.
 
-In exact mode, require every supplied item to appear unchanged and in its original order. In new-practice mode, require every distinct objective and exercise family from the complete source to appear in the new pack. Example exercise types: multiple choice; True/False; Yes/No; needs/wants or other categorization; picture identification; picture-choice scenarios; labeling; word banks; matching; completion; drawing; short applied situations.
+In exact mode, require every supplied item to appear unchanged and in its original order. In new-practice mode, cover every distinct objective unless the user narrows the scope. Preserve source exercise families when the request calls for them. For a per-topic challenge, record the original formats so the new activity can deliberately change how learners reason or respond.
 
 **Only in explicitly requested new-practice mode**, preserve learning scope and age level while writing new questions. Change examples, wording, distractors, or choice order only as authorized by the request. Safe transfer questions are appropriate in this mode, never an automatic addition to exact reproduction. Don't inject concepts above the source's age/grade unless requested.
+
+#### Per-topic challenge workflow
+
+1. Inventory the whole source set. Group pages that assess the same objective. Treat an independently assessed comparison or application as its own objective when it tests a distinct skill. Create exactly one labeled challenge section per distinct topic unless the user specifies a different grouping or count. Map every supplied page to an output section.
+2. When research is requested, inspect multiple relevant educator, curriculum, or teaching resources. Record which question pattern each source informed, verify calendar and local facts separately, and cite the resources in the parent/teacher key or delivery notes. Write original prompts and artwork. For a school-specific or otherwise unverified fact, supply a clearly scoped clue or accept a teacher-confirmed answer.
+3. Change the reasoning or response format for each topic. For example, replace recognition with a scenario and a reason, a binary judgment with a repair, or serial recall with a timetable clue or error check. A new picture, choice order, or set of values alone does not qualify. Vary formats where they fit the objectives.
+4. Make tasks harder through applying a familiar idea, reading evidence, or reasoning across two clues. Use short read-aloud prompts, clear pictures, and low-writing answers for early learners. Give enough information for a unique answer, or state which alternatives the key accepts. Keep the existing student header and print checks.
+5. Before delivery, verify section count and coverage, the substantive format change for every section, age fit, and each answer against the rendered worksheet. Include short rationales and acceptable alternatives in the separate key.
 
 ### 3. Design the printable pages
 
