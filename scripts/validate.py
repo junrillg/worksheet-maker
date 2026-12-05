@@ -42,7 +42,9 @@ def validate(root):
             'Bundled updater missing')
     require((root / 'docs/installation.md').is_file(), 'Installation guide missing')
     for contract in ('--help', '-h', 'STOP', 'Exact reproduction', 'explicit opt-in',
-                     'separate', 'PyMuPDF', 'six-stage'):
+                     'separate', 'PyMuPDF', 'six-stage',
+                     'Never embed a source page in the worksheet or answer key.',
+                     'Source-page exclusion check'):
         require(contract in skill, f'Missing skill contract: {contract}')
 
     def anchors(path):

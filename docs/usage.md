@@ -21,6 +21,7 @@ If the check or update fails, stop and explain the recovery step. Continue with 
 | Request | Mode and expected behavior |
 |---|---|
 | “Recreate these questions as a printable worksheet.” | Exact reproduction: preserve every supplied question and its format. |
+| “Include these screenshots and add a challenge for each topic.” | Recreate the exercises shown as blank practice and add one challenge per topic. The worksheet PDF contains only the recreated activities and new challenges. |
 | “Make a worksheet from these pages.” | Exact reproduction is still the default. |
 | “Create similar practice from these pages with new examples.” | New practice: preserve the learning scope and age level while applying the requested changes. |
 | “Adapt these science questions for Grade 2.” | Adaptation: change only what the requested adaptation requires. |
@@ -45,10 +46,9 @@ Include a few age-appropriate challenge questions and recognizable line art.
 ```
 
 ```text
-Recreate these pages as unanswered Kinder 2 practice. Research early-years teaching
-examples and add one challenge section per topic using a different format. Include
-the original screenshots as a reference appendix and cite the teaching sources
-in the separate answer key.
+Recreate the exercises in these screenshots as unanswered Kinder 2 practice.
+Research early-years teaching examples and add one challenge section per topic
+using a different format. Cite the teaching sources in the separate answer key.
 ```
 
 ```text
@@ -67,7 +67,7 @@ Every student worksheet starts with blank **Name** and **Date** fields above the
 
 Combined PDFs, randomized sets, and editable sources are opt-in. A4 portrait is the default; preserving source content does not imply pixel-perfect reconstruction of an unavailable layout.
 
-The workflow requires an inventory and coverage checklist, individual picture review, rendering of all PDF pages, geometry checks with PyMuPDF, and final key verification. Exact reproduction also requires item-by-item comparison of extracted PDF text against the source. These steps must run in the agent's environment; they are not performed by the repository validator.
+The workflow requires an inventory and coverage checklist, individual picture review, rendering of all PDF pages, geometry checks with PyMuPDF, and final key verification. It also checks both PDFs for embedded source-page images or attachments. Exact reproduction requires item-by-item comparison of extracted PDF text against the source. These PDF checks run in the agent's environment.
 
 ## Required capabilities and limits
 

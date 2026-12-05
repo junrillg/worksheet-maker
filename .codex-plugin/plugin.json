@@ -9,7 +9,7 @@
     "category": "Other"
   },
   "name": "worksheet-maker",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Create A4 printable worksheets and separate answer keys; preserve supplied questions and format by default, with checked monochrome illustrations.",
   "author": {
     "name": "Junrill Galvez"

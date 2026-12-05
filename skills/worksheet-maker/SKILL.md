@@ -31,6 +31,7 @@ Defaults: A4 portrait, crisp monochrome illustrations where source tasks use pic
 the exact supplied questions, order, and format, complete source coverage,
 blank Name and Date fields at the top of each student worksheet, and separate
 student and answer-key PDFs.
+Source screenshots and scans are inputs. Recreate their exercises as blank practice.
 Before non-help work: check the canonical upstream and apply available skill updates;
 then reread the current skill. Help skips all update checks.
 Opt-in: explicitly request new/adapted questions, combined PDFs, randomized sets, or editable sources.
@@ -80,9 +81,14 @@ When the user provides questions, treat them as the requested worksheet content,
 - In exact mode, improve legibility, typesetting, and print pagination without changing content or the supplied structure. Preserve original page layout when it is available as a reference; when only pasted text is provided, preserve its section order, vertical/horizontal choice arrangement, subparts, and response format. Do not invent an unavailable original page layout or claim pixel-perfect matching.
 - Remove only chat/Markdown transport escapes, not substantive characters. Do not silently correct a possible source error or ambiguity; preserve it and flag it separately in the answer key or delivery note. Ask one targeted question only if unreadable or missing source content prevents faithful reproduction.
 
+## Screenshot handling
+
+- Treat uploaded screenshots, photos, scans, and workbook PDFs as source material. In a worksheet request, interpret “include the screenshots,” “regenerate the screenshots,” and “print as is” as requests to recreate the exercises shown. Typeset the questions, rebuild the response areas, and reproduce the answer-relevant illustrations. Keep student answers, handwriting, grading marks, and photo backgrounds out of the recreated exercise.
+- **Never embed a source page in the worksheet or answer key.** This rule covers full pages, crops of whole exercises, picture collages that reconstruct a source page, background images, appendices, and embedded PDF attachments. Keep the individual picture assets that the exercise needs. A clean crop of a single illustration is permitted when it contains no source-page text, markings, or answers outside the artwork itself.
+
 ## Version and non-negotiable illustration policy
 
-Version: **1.5.0** (2026-12-05). When the source uses pictures, **the regenerated worksheet MUST also use accurate, legible pictures**, not text-only substitutes. Treat all picture answers as correctness-critical. Follow [Image quality gate](#version-12-quality-safeguards-required) and [Picture asset workflow](#4-illustrate-accurately) before final delivery.
+Version: **1.5.1** (2026-12-05). When the source uses pictures, **the regenerated worksheet MUST also use accurate, legible pictures**, not text-only substitutes. Treat all picture answers as correctness-critical. Follow [Image quality gate](#version-12-quality-safeguards-required) and [Picture asset workflow](#4-illustrate-accurately) before final delivery.
 
 ## Default deliverables
 
@@ -113,11 +119,11 @@ In exact mode, require every supplied item to appear unchanged and in its origin
 #### Per-topic challenge workflow
 
 1. Inventory the whole source set. Map every supplied exercise to its printed location and every distinct topic to one additional challenge section. Group pages that assess the same objective. Treat an independently assessed comparison or application as its own topic when it tests a distinct skill. Follow any user-specified grouping or count.
-2. Recreate each supplied page as clean, unanswered student practice. Preserve the original instructions, questions, choices, order, pictures, and response format. Place the labeled challenge after the original exercises for its topic where the source order allows, or append the challenges in topic order when placement would disrupt the source sequence. If the user asks to include the actual screenshots or photos, also include the supplied images in a labeled reference appendix or requested location and identify the print range for blank practice. Respect explicit requests for another arrangement or for challenge-only practice. Keep private attachments and completed work out of public repositories.
+2. Recreate each supplied page as clean, unanswered student practice using [the screenshot handling rules](#screenshot-handling). Preserve the original instructions, questions, choices, order, pictures, and response format. Place the labeled challenge after the original exercises for its topic where the source order allows, or append the challenges in topic order when placement would disrupt the source sequence. Respect explicit requests for another activity arrangement or for challenge-only practice. Keep private attachments and completed work out of public repositories.
 3. When research is requested, inspect actual activity examples from multiple relevant educator, curriculum, or teaching resources. Record how each source frames a task, such as choosing a tool for a purpose, repairing a scenario, or using before-and-after clues. Cite the sources in the parent/teacher key and identify which question design each informed. Verify calendar and local facts separately. Write original prompts and artwork. For a school-specific or otherwise unverified fact, supply a clearly scoped clue or accept a teacher-confirmed answer.
 4. Change the reasoning or response format for each topic’s new challenge. For example, turn recognition into choosing for a scenario and explaining why, a binary judgment into a repair, or serial recall into a timetable clue or error check. A new picture, choice order, or set of values alone does not qualify. Vary formats where they fit the objectives.
 5. Make tasks harder through applying a familiar idea, reading evidence, or reasoning across two clues. Use short read-aloud prompts, clear pictures, and low-writing answers for early learners. Give enough information for a unique answer, or state which alternatives the key accepts. Keep the student header and print checks.
-6. Before delivery, compare the original-exercise pages against the sources using exact-mode checks. Verify every challenge section’s distinct format, topic match, age fit, and answers. Check the appendix against the attachment count and order when included. Key both original and challenge exercises with short rationales or acceptable alternatives where useful.
+6. Before delivery, compare the original-exercise pages against the sources using exact-mode checks. Verify every challenge section’s distinct format, topic match, age fit, and answers. Key both original and challenge exercises with short rationales or acceptable alternatives where useful.
 
 ### 3. Design the printable pages
 
@@ -155,6 +161,7 @@ In exact mode, require every supplied item to appear unchanged and in its origin
 ### 6. Render, inspect, and deliver
 
 - Use the installed PDF skill's render → inspect → refine workflow. Render ALL PDF pages, preferably at 150–200 dpi, and look for clipping, image correctness, overlap, missing glyphs, insufficient blank space and poor contrast.
+- **Source-page exclusion check:** Reconcile every output page with the planned exercise or answer-key contents. Inspect both PDFs for original screenshots, scans, and photographed pages, including image-only pages and attached source files. Confirm that the student PDF can be printed in full as unanswered practice. Remove any source copy and rerender before delivery.
 - Programmatically check the final PDFs with PyMuPDF: verify each page is A4 portrait (approximately 595.28 × 841.89 pt, allowing 1 pt tolerance); check nonempty text span bounds against the page and safe print margins; warn on images or drawing bounds outside the page, unexpectedly empty pages, and missing expected picture assets. Inspect every warning and correct justified problems. These geometry checks cannot confirm picture meaning or detect every separator line crossing text, so retain the visual checks below. Also inspect complex illustrations individually at 120 dpi print-preview size.
 - In exact mode, compare the final extracted PDF text item by item against the supplied source, normalizing only line wrapping and transport escapes. Check every value, symbol, choice, instruction, and scoring detail, then visually verify the supplied format and option arrangement. Do not claim exact reproduction until this comparison passes.
 - Check the rendered first page of each student worksheet for one blank, legible Name field and one blank, legible Date field in its top header.
@@ -185,6 +192,7 @@ Proceed with reasonable defaults if the subject, topic and difficulty are eviden
 ## Internal workflow and quality checks
 
 - [Source inventory](#1-inventory-the-entire-source-set)
+- [Screenshot handling](#screenshot-handling)
 - [Exercise coverage matrix](#2-create-a-coverage-matrix)
 - [Printable layout and quality checks](#3-design-the-printable-pages)
 - [Picture-asset preparation and semantic review](#4-illustrate-accurately)

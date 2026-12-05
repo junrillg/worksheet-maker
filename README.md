@@ -11,7 +11,7 @@
   <a href="#how-it-works">Workflow</a> ·
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
-<p align="center">Skill version 1.5.0 · Any school subject · A4 portrait by default</p>
+<p align="center">Skill version 1.5.1 · Any school subject · A4 portrait by default</p>
 
 ![Production after the required update gate: source material, coverage and fidelity checks, page layout and illustrations, PDF inspection, then separate student and answer-key PDFs.](assets/workflow.svg)
 
@@ -25,7 +25,8 @@ Worksheet Maker guides a capable AI agent through recreating supplied questions 
 |---|---|
 | Recreate supplied questions | Preserve wording, values, choices, order, and activity format by default. |
 | Create or adapt practice | Change content only when explicitly requested; create original questions when a topic is supplied without source questions. |
-| Challenge every topic | Include the supplied exercises and add one original section per distinct topic. Include the actual screenshots as a reference appendix when requested. Cite any requested teaching research in the answer key. |
+| Challenge every topic | Recreate the supplied exercises and add one original section per distinct topic. Cite any requested teaching research in the answer key. |
+| Recreate pages from screenshots | Typeset the exercises as blank practice. Check both PDFs for embedded copies of source pages. |
 | Preserve picture tasks | Use recognizable monochrome illustrations and inspect every picture at printable scale. |
 | Prepare for printing | Use A4 portrait, safe margins, readable text, and room for answers. |
 | Keep answers separate | Produce an independent key and verify it against the final student PDF. |
